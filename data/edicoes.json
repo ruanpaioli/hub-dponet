@@ -104,6 +104,42 @@
           "link": "../../campanhas/expresso-lgpd/",
           "botao": "Jogar agora"
         }
+      ],
+      "capa": "dponta/2026-11/img/dponta-nov26-02-hero.jpg",
+      "capaAlt": "Logo DPOnta a Ponta ao lado de um foguete 3D, com a faixa Novembro Azul + Black Friday Segura",
+      "imagens": [
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-01-top.jpg",
+          "alt": "Faixa de topo da newsletter DPOnta a Ponta"
+        },
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-02-hero.jpg",
+          "alt": "Capa: DPOnta a Ponta, Novembro Azul + Black Friday Segura, com foguete 3D e a frase Cuide da sua saúde e dos seus dados"
+        },
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-03-sumario.jpg",
+          "alt": "Sumário da edição: Novembro Azul, Black Friday sem golpe, LGPD em 60 segundos, Dia da Consciência Negra, comunicados e feriados e o novo jogo Expresso LGPD"
+        },
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-08-comunicado-feriado.jpg",
+          "alt": "Comunicado de feriados de novembro: 02/11 Finados e 20/11 Consciência Negra, sem expediente"
+        },
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-11-novembro-azul.jpg",
+          "alt": "Novembro Azul: cuidar da saúde também é coisa de homem, com orientação sobre check-up e prevenção"
+        },
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-13-consciencia-negra.jpg",
+          "alt": "20 de novembro, Dia da Consciência Negra: celebrar é também combater o racismo"
+        },
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-14-black-friday.jpg",
+          "alt": "Black Friday: a oferta é boa ou é golpe? Sinais para reconhecer fraudes antes de comprar"
+        },
+        {
+          "arquivo": "dponta/2026-11/img/dponta-nov26-16-expresso-lgpd.jpg",
+          "alt": "Expresso LGPD: trem azul 3D com escudo, novo jogo do mês, com botão Experimente"
+        }
       ]
     }
   ]

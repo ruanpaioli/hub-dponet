@@ -20,10 +20,18 @@
     </nav>
   </div>
 </header>
-<main id="conteudo" class="wrap">
-  <h1>DPOnta a Ponta</h1>
-  <p class="lead">Arquivo das edições da newsletter, da mais recente para a mais antiga.</p>
-  <ul class="edicoes" id="lista"></ul>
+<section class="faixa">
+  <div class="wrap">
+    <h1>DPOnta a Ponta</h1>
+    <p>A newsletter do time, da mais recente para a mais antiga.</p>
+  </div>
+</section>
+<main id="conteudo" class="wrap sobe">
+  <div class="destaque grade" id="destaque"></div>
+  <section id="anteriores" hidden>
+    <h2 class="edicoes-tit">Edições anteriores</h2>
+    <ul class="edicoes" id="lista"></ul>
+  </section>
 </main>
 <script src="dponta.js"></script>
 <script>indice("../");</script>
