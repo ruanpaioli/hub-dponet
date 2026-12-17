@@ -1,0 +1,110 @@
+{
+  "fonte": "Modelo Novembro 2026 (cofre, somente leitura): HTML do e-mail para a estrutura e pacote de textos (.docx) para o conteúdo.",
+  "edicoes": [
+    {
+      "id": "2026-11",
+      "mes": "2026-11",
+      "titulo": "DPOnta a Ponta · Novembro 2026",
+      "resumo": "Novembro Azul, Dia da Consciência Negra, Black Friday sem golpe e o novo jogo do mês: Expresso LGPD.",
+      "caminho": "dponta/2026-11/index.html",
+      "secoes": [
+        {
+          "ordem": 1,
+          "nome": "Capa",
+          "titulo": "DPOnta a Ponta · Novembro 2026",
+          "textos": [
+            "Tema do mês: Novembro Azul + Black Friday Segura. Cuide da sua saúde e dos seus dados."
+          ]
+        },
+        {
+          "ordem": 2,
+          "nome": "Sumário",
+          "titulo": "Sumário",
+          "textos": [
+            "Novembro Azul",
+            "Black Friday sem golpe",
+            "LGPD em 60 segundos",
+            "20 de novembro: Dia da Consciência Negra",
+            "Comunicados e feriados",
+            "Novo jogo do mês: Expresso LGPD"
+          ]
+        },
+        {
+          "ordem": 3,
+          "nome": "Comunicados e feriados",
+          "titulo": "Feriados do mês: sem expediente",
+          "textos": [
+            "02/11 (segunda): Finados.",
+            "20/11 (sexta): Dia Nacional de Zumbi e da Consciência Negra.",
+            "15/11 cai num domingo este ano, então não muda o expediente."
+          ]
+        },
+        {
+          "ordem": 4,
+          "nome": "Novembro Azul",
+          "titulo": "Novembro Azul: cuidar da saúde também é coisa de homem",
+          "textos": [
+            "Novembro é o mês de conscientização sobre a saúde do homem e a prevenção do câncer de próstata.",
+            "Muitos homens só vão ao médico quando algo já está incomodando, e a prevenção começa antes disso. Se faz tempo que você não faz um check-up, marque uma consulta e converse com seu médico sobre os exames que fazem sentido para a sua idade e o seu histórico.",
+            "Se você não é o público do Novembro Azul, vale lembrar o pai, o irmão, o parceiro ou o amigo. Às vezes um empurrãozinho é tudo que falta."
+          ]
+        },
+        {
+          "ordem": 5,
+          "nome": "Black Friday sem golpe",
+          "titulo": "Black Friday: a oferta é boa ou é golpe?",
+          "textos": [
+            "Dia 27/11 é Black Friday, e junto com as promoções aparecem também os golpistas. Antes de clicar em “comprar”, repare nos sinais:",
+            "Preço bom demais para ser verdade.",
+            "Endereço do site parecido com o da loja, mas com uma letra a mais ou um domínio estranho.",
+            "Link de oferta chegando por WhatsApp, SMS ou e-mail que você não pediu.",
+            "Pagamento só por Pix, para uma pessoa física ou um CNPJ que não é o da loja.",
+            "Cadastro pedindo mais dados do que a compra precisa.",
+            "Na dúvida: digite o endereço da loja direto no navegador, prefira cartão virtual e desconfie da pressa. Oferta boa de verdade aguenta você conferir."
+          ]
+        },
+        {
+          "ordem": 6,
+          "nome": "LGPD em 60 segundos",
+          "titulo": "“CPF na nota?” Você pode perguntar para quê",
+          "textos": [
+            "Na Black Friday, muita loja pede CPF, telefone e e-mail em troca de desconto. Pela LGPD, você tem o direito de saber para que seus dados vão ser usados e por quanto tempo.",
+            "Pergunte a finalidade antes de informar seus dados.",
+            "Se o cadastro for opcional, você pode recusar.",
+            "Se já forneceu e quer sair da lista, você pode pedir a exclusão dos dados tratados com o seu consentimento.",
+            "Seu dado também tem valor. Não é desconfiança, é consciência."
+          ]
+        },
+        {
+          "ordem": 7,
+          "nome": "Dia da Consciência Negra",
+          "titulo": "20 de novembro: Celebrar é também combater",
+          "textos": [
+            "20 de novembro é dia de celebrar a história, a cultura e as conquistas do povo negro, que construiu e constrói o Brasil. A data lembra Zumbi dos Palmares, símbolo da resistência negra.",
+            "Mas celebrar não basta. O racismo ainda está nas piadas, nos olhares e nas oportunidades negadas. Não basta não ser racista: é preciso ser antirracista. Isso quer dizer não rir, não se calar e não deixar passar.",
+            "Presenciou ou sofreu racismo? Procure o canal interno de apoio. Aqui, respeito não se negocia."
+          ]
+        },
+        {
+          "ordem": 8,
+          "nome": "Caça-palavras de outubro",
+          "titulo": "Resultado do caça-palavras de outubro",
+          "textos": [
+            "O caça-palavras de cibersegurança foi disputado! Parabéns a todas as pessoas do pódio."
+          ]
+        },
+        {
+          "ordem": 9,
+          "nome": "Expresso LGPD",
+          "titulo": "Novo jogo do mês: Expresso LGPD",
+          "textos": [
+            "A partir de dezembro, o jogo do mês é o Expresso LGPD. A cada desvio aparece uma afirmação sobre LGPD, golpes e proteção de dados, e você manda o trem pelo trilho Verdadeiro ou Falso. Errou, perde um vagão. Perdeu os 3, fim da viagem.",
+            "Quer treinar antes? Jogue quantas vezes quiser."
+          ],
+          "link": "../../campanhas/expresso-lgpd/",
+          "botao": "Jogar agora"
+        }
+      ]
+    }
+  ]
+}

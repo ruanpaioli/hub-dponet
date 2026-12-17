@@ -1,0 +1,40 @@
+/* Tokens do Hub DPOnet. Fonte: Brand Harness (04-Design-System). Só os 5 tons oficiais. */
+@font-face{font-family:"Open Sans";src:url("../assets/fonts/OpenSans-RegularVariable.ttf") format("truetype");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Raleway";src:url("../assets/fonts/Raleway-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Raleway";src:url("../assets/fonts/Raleway-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/fonts/Roboto-Variable.ttf") format("truetype");font-weight:100 900;font-display:swap}
+
+:root{
+  /* 5 tons oficiais */
+  --azul:#243155;        /* primária: marca, texto, fundos */
+  --azul-tr:#0763a0;     /* apoio, links, foco */
+  --verde-tr:#80b92b;    /* apoio, acerto */
+  --magenta-tr:#ba2980;  /* apoio, pegadinha/erro */
+  --cinza-tr:#666666;    /* texto secundário */
+  /* neutros funcionais (não são tons de marca) */
+  --branco:#fff;
+  /* intensidades permitidas (10/40/50/75%) derivadas dos 5 tons */
+  --azul-10:color-mix(in srgb,var(--azul) 10%,#fff);
+  --azul-tr-10:color-mix(in srgb,var(--azul-tr) 10%,#fff);
+  --verde-10:color-mix(in srgb,var(--verde-tr) 10%,#fff);
+  --magenta-10:color-mix(in srgb,var(--magenta-tr) 10%,#fff);
+  --cinza-10:color-mix(in srgb,var(--cinza-tr) 10%,#fff);
+  --cinza-40:color-mix(in srgb,var(--cinza-tr) 40%,#fff);
+  /* papéis semânticos */
+  --bg:var(--branco); --bg-suave:var(--azul-10);
+  --texto:var(--azul); --texto-2:var(--cinza-tr);
+  --link:var(--azul-tr); --foco:var(--azul-tr);
+  --borda:var(--cinza-40);
+  --acerto:var(--verde-tr); --erro:var(--magenta-tr);
+  /* tipografia */
+  --fonte-titulo:"Raleway","Open Sans",system-ui,sans-serif;
+  --fonte-texto:"Roboto","Open Sans",system-ui,sans-serif;
+  --fonte-num:"Open Sans",system-ui,sans-serif; /* números sempre Open Sans */
+  --t-xs:.8125rem; --t-sm:.9375rem; --t-md:1.0625rem; --t-lg:1.375rem; --t-xl:clamp(1.75rem,1.2rem + 2vw,2.75rem);
+  /* espaço, raio, largura */
+  --e1:.25rem; --e2:.5rem; --e3:.75rem; --e4:1rem; --e5:1.5rem; --e6:2.5rem; --e7:4rem;
+  --raio:6px; --raio-lg:12px; --largura:68rem; --alvo:44px;
+  /* glow mínimo: sombra curta e discreta, sem brilho colorido */
+  --sombra:0 1px 3px color-mix(in srgb,var(--azul) 14%,transparent);
+  --anel-foco:0 0 0 3px color-mix(in srgb,var(--azul-tr) 35%,transparent);
+}

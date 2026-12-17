@@ -1,0 +1,70 @@
+{
+  "titulo": "Caça-palavras LGPD",
+  "mes": "2026-12",
+  "tamanho_grade": 12,
+  "semente": "lgpd-2026-12",
+  "normalizacao": "chave: maiúsculas, sem acento e sem espaço (usada na grade). exibicao: texto mostrado ao jogador, com acento.",
+  "fonte": "Lei 13.709/2018 (LGPD), art. 5º, 6º, 12, 41 e 48. Definições resumidas pelo time, sem trecho literal da lei.",
+  "palavras": [
+    {
+      "chave": "TITULAR",
+      "exibicao": "Titular",
+      "definicao": "Pessoa a quem se referem os dados pessoais tratados. É quem tem direitos sobre suas próprias informações (art. 5º, V)."
+    },
+    {
+      "chave": "ANPD",
+      "exibicao": "ANPD",
+      "definicao": "Autoridade Nacional de Proteção de Dados: órgão federal que fiscaliza e orienta o cumprimento da LGPD (art. 5º, XIX)."
+    },
+    {
+      "chave": "ENCARREGADO",
+      "exibicao": "Encarregado",
+      "definicao": "Pessoa indicada pelo controlador como canal de comunicação com os titulares e com a ANPD (art. 5º, VIII)."
+    },
+    {
+      "chave": "ANONIMIZACAO",
+      "exibicao": "Anonimização",
+      "definicao": "Uso de meios técnicos para que o dado deixe de poder identificar uma pessoa, direta ou indiretamente (art. 5º, XI)."
+    },
+    {
+      "chave": "CONTROLADOR",
+      "exibicao": "Controlador",
+      "definicao": "Quem toma as decisões sobre o tratamento de dados pessoais, como finalidade e meios (art. 5º, VI)."
+    },
+    {
+      "chave": "OPERADOR",
+      "exibicao": "Operador",
+      "definicao": "Quem trata dados pessoais em nome do controlador, seguindo as instruções dele (art. 5º, VII)."
+    },
+    {
+      "chave": "TRATAMENTO",
+      "exibicao": "Tratamento",
+      "definicao": "Qualquer operação com dados pessoais: coleta, armazenamento, uso, compartilhamento, eliminação e outras (art. 5º, X)."
+    },
+    {
+      "chave": "ELIMINACAO",
+      "exibicao": "Eliminação",
+      "definicao": "Exclusão de dados armazenados, seja qual for o procedimento usado (art. 5º, XIV)."
+    },
+    {
+      "chave": "INCIDENTE",
+      "exibicao": "Incidente",
+      "definicao": "Acesso não autorizado, vazamento ou situação ilícita com dados pessoais. Pode exigir comunicação à ANPD e ao titular (art. 48)."
+    },
+    {
+      "chave": "DADOPESSOAL",
+      "exibicao": "Dado pessoal",
+      "definicao": "Informação relacionada a pessoa natural identificada ou identificável, como nome ou CPF (art. 5º, I)."
+    },
+    {
+      "chave": "RIPD",
+      "exibicao": "RIPD",
+      "definicao": "Relatório de Impacto à Proteção de Dados: documento que descreve tratamentos com risco aos direitos dos titulares (art. 5º, XVII)."
+    },
+    {
+      "chave": "NECESSIDADE",
+      "exibicao": "Necessidade",
+      "definicao": "Princípio que limita o tratamento ao mínimo necessário para atingir a finalidade informada (art. 6º, III)."
+    }
+  ]
+}

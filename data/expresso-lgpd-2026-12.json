@@ -1,0 +1,78 @@
+{
+  "mes": "2026-12",
+  "titulo": "Expresso LGPD · dezembro de 2026",
+  "formato": "verdadeiro ou falso",
+  "instrucoes": "Leia cada afirmação e diga se é verdadeira ou falsa. Depois da resposta, veja a explicação.",
+  "perguntas": [
+    {
+      "id": "2026-12-01",
+      "afirmacao": "A LGPD vale apenas para empresas que atuam no ambiente digital.",
+      "resposta": false,
+      "explicacao": "A lei vale para qualquer tratamento de dados pessoais, feito por meio digital ou físico, por pessoa física ou jurídica.",
+      "base": "Lei 13.709/2018, art. 3º"
+    },
+    {
+      "id": "2026-12-02",
+      "afirmacao": "Dado pessoal é qualquer informação relacionada a uma pessoa natural identificada ou identificável.",
+      "resposta": true,
+      "explicacao": "Nome, CPF, e-mail e outros dados que permitam identificar alguém são dados pessoais.",
+      "base": "Lei 13.709/2018, art. 5º, I"
+    },
+    {
+      "id": "2026-12-03",
+      "afirmacao": "Todo tratamento de dados pessoais exige o consentimento do titular.",
+      "resposta": false,
+      "explicacao": "O consentimento é uma das dez bases legais. Também há, por exemplo, cumprimento de obrigação legal e execução de contrato.",
+      "base": "Lei 13.709/2018, art. 7º"
+    },
+    {
+      "id": "2026-12-04",
+      "afirmacao": "O titular pode pedir para saber se a empresa trata seus dados e ter acesso a eles.",
+      "resposta": true,
+      "explicacao": "Confirmação da existência de tratamento e acesso aos dados são direitos do titular.",
+      "base": "Lei 13.709/2018, art. 18, I e II"
+    },
+    {
+      "id": "2026-12-05",
+      "afirmacao": "Dados sensíveis, como origem racial, convicção religiosa ou dado de saúde, têm regras mais rígidas.",
+      "resposta": true,
+      "explicacao": "A lei restringe o tratamento desses dados às hipóteses previstas em seu art. 11.",
+      "base": "Lei 13.709/2018, art. 5º, II e art. 11"
+    },
+    {
+      "id": "2026-12-06",
+      "afirmacao": "Dado anonimizado, em regra, não é considerado dado pessoal para a LGPD.",
+      "resposta": true,
+      "explicacao": "Quando o dado não pode mais identificar uma pessoa por meios razoáveis, a lei em regra deixa de tratá-lo como dado pessoal.",
+      "base": "Lei 13.709/2018, art. 12"
+    },
+    {
+      "id": "2026-12-07",
+      "afirmacao": "O encarregado (DPO) é o canal de comunicação entre a empresa, os titulares e a ANPD.",
+      "resposta": true,
+      "explicacao": "O encarregado recebe reclamações e pedidos dos titulares, presta esclarecimentos e conversa com a ANPD.",
+      "base": "Lei 13.709/2018, art. 41"
+    },
+    {
+      "id": "2026-12-08",
+      "afirmacao": "Todo incidente de segurança com dados pessoais precisa ser comunicado à ANPD, mesmo sem risco.",
+      "resposta": false,
+      "explicacao": "A comunicação é exigida quando o incidente puder causar risco ou dano relevante aos titulares.",
+      "base": "Lei 13.709/2018, art. 48"
+    },
+    {
+      "id": "2026-12-09",
+      "afirmacao": "Dados desnecessários, excessivos ou tratados em desacordo com a lei podem ter a eliminação pedida pelo titular.",
+      "resposta": true,
+      "explicacao": "O titular pode solicitar anonimização, bloqueio ou eliminação nesses casos.",
+      "base": "Lei 13.709/2018, art. 18, IV"
+    },
+    {
+      "id": "2026-12-10",
+      "afirmacao": "Quem decide as finalidades do tratamento de dados pessoais é o operador.",
+      "resposta": false,
+      "explicacao": "Quem decide é o controlador. O operador trata os dados em nome do controlador, seguindo as instruções dele.",
+      "base": "Lei 13.709/2018, art. 5º, VI e VII"
+    }
+  ]
+}

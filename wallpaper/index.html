@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Wallpaper DPOnet</title>
+<link rel="stylesheet" href="../styles/base.css">
+<style>
+/* Layout: estúdio de montagem — prévia 16:9 grande à esquerda, painel de ajustes à direita; empilha no celular. */
+:root{--ws-bg:var(--azul-10)}
+
+*{box-sizing:border-box}
+main.ws{flex:1;background:var(--ws-bg);color:var(--texto);font-size:15px;line-height:1.5;padding-inline:clamp(16px,3vw,40px);padding-block:28px 40px}
+.ws-wrap{max-width:1440px;margin:0 auto;display:grid;gap:24px}
+.ws-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--texto-2);max-width:60ch}
+.spec{font-variant-numeric:tabular-nums;color:var(--texto-2);font-size:13px;letter-spacing:.04em}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media (max-width:980px){.app{grid-template-columns:minmax(0,1fr)}}
+
+.stage{background:var(--azul);border-radius:14px;padding:clamp(8px,1.4vw,18px);display:grid;gap:10px}
+.canvas-box{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;border-radius:6px;overflow:hidden;box-shadow:var(--sombra)}
+.canvas-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#overlay{touch-action:none;cursor:default}
+#overlay.can-grab{cursor:grab}
+#overlay.grabbing{cursor:grabbing}
+.drop-hint{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--azul-tr) 35%,transparent);color:#fff;font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(16px,2vw,24px);pointer-events:none}
+.stage-tip{color:var(--branco);font-size:13px;margin:0 4px}
+
+aside{background:var(--branco);border:1px solid var(--borda);border-radius:14px;display:grid}
+.sec{padding:18px 20px;display:grid;gap:12px;border-top:1px solid var(--borda)}
+.sec:first-child{border-top:0}
+.sec h2{font-family:var(--fonte-titulo);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin:0;color:var(--texto-2)}
+label.field{display:grid;gap:6px;font-weight:600;font-size:14px}
+select,input[type=text]{font:inherit;color:var(--texto);background:var(--bg);border:1px solid var(--borda);border-radius:8px;padding:10px 12px;width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--azul-tr);outline-offset:2px}
+.hint{font-size:12.5px;color:var(--texto-2);margin:0}
+.variant{display:flex;gap:18px;align-items:center;font-weight:600;font-size:14px}
+.variant>span{margin-right:6px}
+.variant label{display:flex;gap:6px;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
+.variant input{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle,var(--branco) 0 6px,transparent 7px),radial-gradient(circle,transparent 0 9px,var(--borda) 10px 11px,transparent 12px)}
+.variant input:checked{background:radial-gradient(circle,var(--azul-tr) 0 6px,transparent 7px),radial-gradient(circle,transparent 0 9px,var(--azul-tr) 10px 11px,transparent 12px)}
+.variant label{min-height:44px}
+.mini,.btn.ghost{min-height:44px;min-width:44px}
+
+.els{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.el{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 8px;border-radius:8px}
+.el.sel{background:var(--azul-tr-10)}
+.el{min-height:44px}
+.el .chk{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+.el .nm{display:flex;flex-direction:column;justify-content:center;min-height:44px;font-weight:600;font-size:14px;cursor:pointer;min-width:0}
+.el .req{font-size:11.5px;color:var(--texto-2);font-weight:600}
+.el input[type=checkbox]{width:18px;height:18px;accent-color:var(--azul-tr);margin:0}
+.el input[type=checkbox]:disabled{opacity:.6}
+.thumb{width:28px;height:28px;border-radius:4px;object-fit:cover;background:var(--azul-tr-10);display:block}
+.mini{font:inherit;font-size:12.5px;font-weight:700;color:var(--azul-tr);background:transparent;border:1px solid var(--borda);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.mini:hover{border-color:var(--azul-tr)}
+
+.selbox{display:grid;gap:10px}
+.selbox[hidden]{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--azul-tr)}
+.rangehead{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.rangehead span:last-child{font-variant-numeric:tabular-nums;color:var(--texto-2)}
+
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;border:1px solid var(--borda);background:var(--branco);color:var(--texto)}
+.btn.primary{background:var(--azul-tr);border-color:var(--azul-tr);color:var(--branco);font-family:var(--fonte-titulo);font-weight:800;font-size:15px;width:100%}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;font-size:13px;padding:8px 12px}
+.status{font-size:13px;min-height:1.2em;margin:0;color:var(--texto-2)}
+.fallback{display:grid;gap:8px}
+.credit{margin:0;padding-top:8px;border-top:1px solid var(--borda);color:var(--texto-2);font-size:13px;text-align:center}
+.fallback img{border-radius:6px;border:1px solid var(--borda)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html" aria-label="DPOnet, página inicial"><img src="../assets/img/dponet-logo-branco.png" alt="DPOnet" width="130" height="40"></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="../index.html">Início</a>
+      <a href="../dponta/index.html">DPOnta a Ponta</a>
+      <a href="../campanhas/index.html">Campanhas</a>
+      <a href="index.html" aria-current="page">Wallpaper</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" class="ws">
+<div class="ws-wrap">
+  <div class="ws-head">
+    <div>
+      <h1>Monte seu wallpaper</h1>
+      <p class="lede">Escolha o seu setor, coloque suas fotos nos polaroids, escreva seu nome e organize a mesa do jeito que preferir. O card de boas práticas é obrigatório.</p>
+    </div>
+    <span class="spec num">PNG · 1920 × 1080 px</span>
+  </div>
+
+  <div class="app">
+    <section class="stage" aria-label="Prévia do wallpaper">
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="art" width="1920" height="1080"></canvas>
+        <canvas id="overlay" width="1920" height="1080" tabindex="0" role="application" aria-label="Área de montagem. Clique para selecionar um elemento e use as setas do teclado para mover (Shift move mais rápido)."></canvas>
+        <div class="drop-hint" id="dropHint" hidden>Solte a foto no polaroid</div>
+      </div>
+      <p class="stage-tip">Arraste para mover. Clique duas vezes num polaroid para trocar a foto, ou solte uma imagem em cima dele.</p>
+    </section>
+
+    <aside>
+      <div class="sec">
+        <h2>Setor e nome</h2>
+        <label class="field">Setor
+          <select id="sector"></select>
+        </label>
+        <div class="variant" role="radiogroup" aria-labelledby="variantLbl">
+          <span id="variantLbl">Versão</span>
+          <label><input type="radio" name="variant" id="variant_claro" value="claro" checked> Clara</label>
+          <label><input type="radio" name="variant" id="variant_escuro" value="escuro"> Escura</label>
+        </div>
+        <label class="field">Seu nome
+          <input type="text" id="name" maxlength="28" autocomplete="name" value="" placeholder="Seu nome">
+        </label>
+        <p class="hint">Aparece embaixo do nome do setor.</p>
+      </div>
+
+      <div class="sec">
+        <h2>Elementos</h2>
+        <ul class="els" id="els"></ul>
+        <div class="selbox" id="selbox" hidden>
+          <div class="rangehead"><span id="selName">Elemento</span><span class="num" id="selPct">100%</span></div>
+          <input type="range" id="scale" min="40" max="160" step="1" value="100" aria-label="Tamanho do elemento selecionado">
+          <p class="hint" id="scaleHint" hidden>O card de boas práticas tem tamanho mínimo de 100% e não pode ser girado.</p>
+          <div id="rotBox" class="selbox">
+            <div class="rangehead"><span>Rotação</span><span class="num" id="rotVal">0°</span></div>
+            <input type="range" id="rot" min="-180" max="180" step="1" value="0" aria-label="Rotação do elemento selecionado">
+          </div>
+          <div class="row">
+            <button class="btn ghost" id="toFront" type="button">Trazer para frente</button>
+            <button class="btn ghost" id="resetOne" type="button">Posição original</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <button class="btn primary" id="download" type="button">Baixar wallpaper</button>
+        <p class="status" id="status" role="status"></p>
+        <div class="fallback" id="fallback" hidden>
+          <p class="hint">Não foi possível baixar direto por aqui. Clique com o botão direito na imagem abaixo e escolha "Salvar imagem como…".</p>
+          <img id="fallbackImg" alt="Seu wallpaper pronto">
+        </div>
+        <button class="btn ghost" id="resetAll" type="button">Recomeçar layout</button>
+      </div>
+    </aside>
+  </div>
+  <p class="credit">Desenvolvido pelo time de Marketing da DPOnet</p>
+</div>
+
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+<script>
+(() => {
+const W = 1920, H = 1080;
+
+/* Medidas tiradas das pranchetas do arquivo wallpaper.af (claro e escuro), relativas à prancheta 1920 × 1080.
+   name.x = início do nome (centro, se align "center"); name.base = linha de base; rot em graus.
+   name.escuro, quando existe, sobrescreve só o que muda na versão escura. */
+const V = s => ({ claro: `assets/base_${s}_claro.jpg`, escuro: `assets/base_${s}_escuro.jpg` });
+const SECTORS = {
+  privacidade: { label: "Privacidade", variants: V("privacidade"),
+    name: { x: 770.4, base: 630.3, rot: 0, maxW: 600, align: "left" },
+    dashes: null, defaults: {} },
+  marketing: { label: "Marketing", variants: V("marketing"),
+    name: { x: 651.7, base: 623.9, rot: -1.015, maxW: 659, align: "left" },
+    dashes: null, defaults: { notebook: [184.9, 680.8] } },
+  comercial: { label: "Comercial", variants: V("comercial"),
+    name: { x: 657.7, base: 641.4, rot: -1.015, maxW: 656, align: "left" },
+    dashes: null, defaults: {} },
+  enterprise: { label: "Enterprise", variants: V("enterprise"),
+    name: { x: 625.9, base: 681.8, rot: -1.015, maxW: 650, align: "left" },
+    dashes: null, defaults: {} },
+  atendimento: { label: "Atendimento", variants: V("atendimento"),
+    name: { x: 686.9, base: 648.3, rot: -1.015, maxW: 646, align: "left" },
+    dashes: null, defaults: {} },
+  produtos: { label: "Produtos", variants: V("produtos"),
+    name: { x: 627.4, base: 673.5, rot: -1.015, maxW: 674, align: "left" },
+    dashes: null, defaults: {} },
+  desenvolvimento: { label: "Desenvolvimento", variants: V("desenvolvimento"),
+    name: { x: 521.8, base: 662.8, rot: -1.015, maxW: 787, align: "left" },
+    dashes: null, defaults: {} },
+  si: { label: "Segurança da Informação (SI)", variants: V("si"),
+    name: { x: 960, base: 807.4, rot: -1.015, maxW: 489, align: "center" },
+    dashes: null, defaults: {} }
+};
+const nameSpec = () => { const n = SECTORS[state.sector].name; return { ...n, ...(n[state.variant] || {}) }; };
+
+/* Área da foto de cada polaroid: origem do retângulo, ângulo e furo visível (em px da imagem). */
+const HOLE = { x: 18, y: 10, w: 164, h: 182 };
+const ELEMENTS = [
+  { id: "card", label: "Card de boas práticas", src: "assets/card.png", pos: [1196.8, 613.9], required: true, noRotate: true, minScale: 1, maxScale: 1.6, keepInside: true },
+  { id: "coffee", label: "Café", src: "assets/coffee.png", pos: [-145.7, 633.7] },
+  { id: "notebook", label: "Caderno", src: "assets/notebook.png", pos: [180.2, 653.1] },
+  { id: "plant", label: "Planta", src: "assets/plant.png", pos: [1422.2, -319.1] },
+  { id: "controller", label: "Controle de videogame", src: "assets/controller.png", pos: [700, 790], scale: .7 },
+  { id: "p1", label: "Polaroid 1", src: "assets/polaroid1.png", pos: [70, 70], scale: .9, photo: { o: [23.5, 37.2], ang: 2.638 } },
+  { id: "p2", label: "Polaroid 2", src: "assets/polaroid2.png", pos: [270, 40], scale: .9, photo: { o: [9.9, 65.3], ang: -3.355 } },
+  { id: "p3", label: "Polaroid 3", src: "assets/polaroid3.png", pos: [480, 78], scale: .9, photo: { o: [22.6, 44.3], ang: 2.466 } }
+];
+
+const $ = id => document.getElementById(id);
+const art = $("art"), ov = $("overlay"), ctx = art.getContext("2d"), octx = ov.getContext("2d");
+const imgs = {}, state = { sector: "privacidade", variant: "claro", name: "", sel: null, items: {}, order: [] };
+let dashesImg, lastBase = null;
+const baseKey = (sector = state.sector, variant = state.variant) => `base_${sector}_${variant}`;
+const SCALE_MIN = .4, SCALE_MAX = 1.6;
+const minScaleOf = el => el.minScale ?? SCALE_MIN, maxScaleOf = el => el.maxScale ?? SCALE_MAX;
+
+/* Carrega uma base uma única vez; usa o cache em imgs. */
+function ensureBase(sector, variant) {
+  const k = baseKey(sector, variant);
+  if (imgs[k]) return Promise.resolve(imgs[k]);
+  return (ensureBase.p[k] ||= loadImg(SECTORS[sector].variants[variant]).then(i => (imgs[k] = i)).catch(e => { delete ensureBase.p[k]; throw e; }));
+}
+ensureBase.p = {};
+
+/* O card nunca sai da prancheta. */
+function clampInside(el) {
+  if (!el.keepInside) return;
+  const it = state.items[el.id], im = imgs[el.id]; if (!im) return;
+  const w = im.width * it.s, h = im.height * it.s;
+  it.x = Math.min(Math.max(it.x, 0), Math.max(0, W - w));
+  it.y = Math.min(Math.max(it.y, 0), Math.max(0, H - h));
+}
+
+function loadImgRaw(src) {
+  return new Promise((res, rej) => { const i = new Image(); if (/^https?:/.test(location.protocol) && !/^(blob|data):/.test(src)) i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Falha ao carregar " + src)); i.src = src; });
+}
+/* Arquivos da página entram como blob: para o canvas nunca ficar "contaminado" e o download funcionar. */
+async function loadImg(src) {
+  if (/^(blob|data):/.test(src)) return loadImgRaw(src);
+  try {
+    const r = await fetch(src);
+    if (!r.ok) throw new Error(r.status);
+    return await loadImgRaw(URL.createObjectURL(await r.blob()));
+  } catch { return loadImgRaw(src); }
+}
+
+function defaultsFor(el) {
+  const sd = SECTORS[state.sector].defaults[el.id];
+  return { x: (sd || el.pos)[0], y: (sd || el.pos)[1], s: el.scale || 1, r: 0 };
+}
+function resetItem(el) {
+  const keepPhoto = state.items[el.id]?.photo || null;
+  state.items[el.id] = { ...defaultsFor(el), on: true, photo: keepPhoto };
+}
+function resetAll() {
+  ELEMENTS.forEach(resetItem);
+  state.order = ELEMENTS.map(e => e.id);
+}
+
+/* ---------- desenho ---------- */
+function drawPhoto(c, el, it) {
+  const ph = el.photo;
+  c.save();
+  c.translate(ph.o[0], ph.o[1]);
+  c.rotate(ph.ang * Math.PI / 180);
+  c.beginPath(); c.rect(HOLE.x, HOLE.y, HOLE.w, HOLE.h); c.clip();
+  if (it.photo) {
+    const p = it.photo, k = Math.max(HOLE.w / p.width, HOLE.h / p.height);
+    const dw = p.width * k, dh = p.height * k;
+    c.drawImage(p, HOLE.x + (HOLE.w - dw) / 2, HOLE.y + (HOLE.h - dh) / 2, dw, dh);
+  } else {
+    const g = c.createLinearGradient(0, HOLE.y, 0, HOLE.y + HOLE.h);
+    const cs = getComputedStyle(document.documentElement); g.addColorStop(0, cs.getPropertyValue("--cinza-tr").trim()); g.addColorStop(1, cs.getPropertyValue("--azul").trim());
+    c.fillStyle = g; c.fillRect(HOLE.x, HOLE.y, HOLE.w, HOLE.h);
+  }
+  c.restore();
+}
+
+function drawElement(c, el) {
+  const it = state.items[el.id], im = imgs[el.id];
+  if (!it.on || !im) return;
+  c.save();
+  c.translate(it.x, it.y); c.scale(it.s, it.s);
+  if (it.r) { c.translate(im.width / 2, im.height / 2); c.rotate(it.r * Math.PI / 180); c.translate(-im.width / 2, -im.height / 2); }
+  if (el.photo) drawPhoto(c, el, it);
+  c.drawImage(im, 0, 0);
+  c.restore();
+}
+
+function drawName(c) {
+  const n = nameSpec(), txt = state.name.trim();
+  if (!txt) return null;
+  let size = 31.5;
+  const setFont = () => { c.font = `italic 900 ${size}px Raleway`; if ("letterSpacing" in c) c.letterSpacing = (-0.05 * size) + "px"; };
+  setFont();
+  while (c.measureText(txt).width > n.maxW && size > 18) { size -= .5; setFont(); }
+  const w = c.measureText(txt).width;
+  c.save();
+  c.translate(n.x, n.base); c.rotate(n.rot * Math.PI / 180);
+  c.fillStyle = "#ffffff"; c.textBaseline = "alphabetic"; c.textAlign = n.align === "center" ? "center" : "left";
+  c.fillText(txt, 0, 0);
+  c.restore();
+  return w;
+}
+
+function drawDashes(c, nameW) {
+  const d = SECTORS[state.sector].dashes;
+  if (!d || !dashesImg) return;
+  const start = nameSpec().x + (nameW || 0) + (nameW ? d.gap : 0);
+  let len = d.end - start;
+  if (len < 40) return;
+  // preenche da direita para a esquerda repetindo o traçado original
+  let right = d.end;
+  while (len > 0) {
+    const piece = Math.min(len, dashesImg.width);
+    c.drawImage(dashesImg, dashesImg.width - piece, 0, piece, dashesImg.height, right - piece, d.y, piece, dashesImg.height);
+    right -= piece + 8; len -= piece + 8;
+  }
+}
+
+function render() {
+  const base = imgs[baseKey()] || lastBase;
+  if (imgs[baseKey()]) lastBase = imgs[baseKey()];
+  ctx.clearRect(0, 0, W, H);
+  if (base) ctx.drawImage(base, 0, 0, W, H);
+  layerOrder().forEach(id => drawElement(ctx, ELEMENTS.find(e => e.id === id)));
+  /* O nome vem por último: nunca fica escondido atrás do card ou de outro elemento. */
+  const nw = drawName(ctx);
+  drawDashes(ctx, nw);
+  renderOverlay();
+}
+
+function bbox(el) {
+  const it = state.items[el.id], im = imgs[el.id];
+  const w = im.width * it.s, h = im.height * it.s;
+  if (!it.r) return { x: it.x, y: it.y, w, h };
+  const a = it.r * Math.PI / 180, cw = Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a)), ch = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+  return { x: it.x + (w - cw) / 2, y: it.y + (h - ch) / 2, w: cw, h: ch };
+}
+function renderOverlay() {
+  octx.clearRect(0, 0, W, H);
+  if (!state.sel) return;
+  const el = ELEMENTS.find(e => e.id === state.sel);
+  if (!state.items[el.id].on) return;
+  const it = state.items[el.id], im = imgs[el.id], w = im.width * it.s, h = im.height * it.s;
+  octx.save();
+  octx.translate(it.x + w / 2, it.y + h / 2); octx.rotate((it.r || 0) * Math.PI / 180);
+  octx.setLineDash([14, 10]); octx.lineWidth = 3; octx.strokeStyle = "rgba(255,255,255,.95)";
+  octx.strokeRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12);
+  octx.restore();
+}
+
+/* ---------- seleção por pixel ---------- */
+const hitCanvas = document.createElement("canvas"); hitCanvas.width = hitCanvas.height = 1;
+const hctx = hitCanvas.getContext("2d", { willReadFrequently: true });
+/* O card de boas práticas fica sempre na camada de cima. */
+function layerOrder() { return state.order.filter(id => id !== "card").concat("card"); }
+function hitTest(x, y) {
+  const order = layerOrder();
+  for (let i = order.length - 1; i >= 0; i--) {
+    const el = ELEMENTS.find(e => e.id === order[i]), it = state.items[el.id];
+    if (!it.on) continue;
+    const b = bbox(el);
+    if (x < b.x || y < b.y || x > b.x + b.w || y > b.y + b.h) continue;
+    hctx.clearRect(0, 0, 1, 1);
+    hctx.save(); hctx.translate(-x, -y); drawElement(hctx, el); hctx.restore();
+    /* Se o navegador bloquear a leitura de pixels, seleciona pela caixa do elemento. */
+    try { if (hctx.getImageData(0, 0, 1, 1).data[3] > 24) return el; }
+    catch { return el; }
+  }
+  return null;
+}
+function toCanvas(e) {
+  const r = ov.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+}
+
+let drag = null;
+ov.addEventListener("pointerdown", e => {
+  const p = toCanvas(e), el = hitTest(p.x, p.y);
+  select(el ? el.id : null);
+  if (!el) return;
+  const it = state.items[el.id];
+  drag = { id: el.id, dx: p.x - it.x, dy: p.y - it.y };
+  ov.setPointerCapture(e.pointerId); ov.classList.add("grabbing");
+});
+ov.addEventListener("pointermove", e => {
+  const p = toCanvas(e);
+  if (!drag) { ov.classList.toggle("can-grab", !!hitTest(p.x, p.y)); return; }
+  const it = state.items[drag.id];
+  it.x = p.x - drag.dx; it.y = p.y - drag.dy;
+  clampInside(ELEMENTS.find(e => e.id === drag.id));
+  render();
+});
+ov.addEventListener("keydown", e => {
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!d || !state.sel) return;
+  e.preventDefault();
+  const st = e.shiftKey ? 50 : 10, it = state.items[state.sel];
+  it.x += d[0] * st; it.y += d[1] * st;
+  clampInside(ELEMENTS.find(x => x.id === state.sel));
+  render();
+});
+const endDrag = () => { drag = null; ov.classList.remove("grabbing"); };
+ov.addEventListener("pointerup", endDrag);
+ov.addEventListener("pointercancel", endDrag);
+ov.addEventListener("dblclick", e => {
+  const p = toCanvas(e), el = hitTest(p.x, p.y);
+  if (el && el.photo) pickPhoto(el.id);
+});
+
+/* ---------- fotos ---------- */
+let photoTarget = null;
+function pickPhoto(id) { photoTarget = id; $("file").value = ""; $("file").click(); }
+$("file").addEventListener("change", () => { const f = $("file").files[0]; if (f && photoTarget) setPhoto(photoTarget, f); });
+async function setPhoto(id, file) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { say("Use uma foto em JPG, PNG ou WebP."); return; }
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await loadImg(url);
+    const it = state.items[id];
+    it.photo = im; it.on = true; it.photoUrl = url;
+    select(id); buildList(); render();
+    say("Foto aplicada no " + ELEMENTS.find(e => e.id === id).label.toLowerCase() + ".");
+  } catch { say("Não consegui abrir essa imagem. Tente outra em JPG ou PNG."); }
+}
+
+const box = $("canvasBox");
+["dragenter", "dragover"].forEach(t => box.addEventListener(t, e => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); $("dropHint").hidden = false; } }));
+["dragleave", "drop"].forEach(t => box.addEventListener(t, () => { $("dropHint").hidden = true; }));
+box.addEventListener("drop", e => {
+  e.preventDefault();
+  const f = e.dataTransfer.files[0]; if (!f) return;
+  const p = toCanvas(e), el = hitTest(p.x, p.y);
+  let target = el && el.photo ? el.id : null;
+  if (!target) target = ["p1", "p2", "p3"].find(id => !state.items[id].photo) || "p1";
+  setPhoto(target, f);
+});
+
+/* ---------- painel ---------- */
+function say(msg) { $("status").textContent = msg; }
+
+function buildSectors() {
+  const s = $("sector");
+  Object.entries(SECTORS).forEach(([k, v]) => s.add(new Option(v.label, k)));
+  s.value = state.sector;
+}
+
+function buildList() {
+  const ul = $("els"); ul.textContent = "";
+  ELEMENTS.forEach(el => {
+    const it = state.items[el.id];
+    const li = document.createElement("li"); li.className = "el" + (state.sel === el.id ? " sel" : "");
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "on_" + el.id; cb.checked = it.on;
+    cb.setAttribute("aria-label", "Mostrar " + el.label);
+    if (el.required) { cb.disabled = true; cb.checked = true; }
+    cb.addEventListener("change", () => { it.on = cb.checked; if (!it.on && state.sel === el.id) state.sel = null; syncSel(); render(); });
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = el.label;
+    nm.addEventListener("click", () => { if (it.on) select(el.id); });
+    if (el.required) { const r = document.createElement("div"); r.className = "req"; r.textContent = "obrigatório"; nm.appendChild(r); }
+    const chk = document.createElement("label"); chk.className = "chk"; chk.append(cb);
+    li.append(chk, nm);
+    if (el.photo) {
+      const right = document.createElement("div"); right.className = "row"; right.style.alignItems = "center";
+      if (it.photoUrl) { const t = document.createElement("img"); t.className = "thumb"; t.src = it.photoUrl; t.alt = ""; right.appendChild(t); }
+      const b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.id = "ph_" + el.id;
+      b.textContent = it.photo ? "Trocar foto" : "Escolher foto";
+      b.addEventListener("click", () => pickPhoto(el.id));
+      right.appendChild(b); li.appendChild(right);
+    } else li.appendChild(document.createElement("span"));
+    ul.appendChild(li);
+  });
+}
+
+function select(id) {
+  state.sel = id;
+  if (id) { state.order = state.order.filter(x => x !== id).concat(id); }
+  syncSel(); buildList(); render();
+}
+function syncSel() {
+  const sb = $("selbox");
+  if (!state.sel) { sb.hidden = true; return; }
+  const el = ELEMENTS.find(e => e.id === state.sel), it = state.items[el.id];
+  sb.hidden = false;
+  $("selName").textContent = el.label;
+  const sc = $("scale");
+  sc.min = Math.round(minScaleOf(el) * 100); sc.max = Math.round(maxScaleOf(el) * 100);
+  const pct = Math.round(it.s * 100);
+  sc.value = pct; $("selPct").textContent = pct + "%";
+  $("scaleHint").hidden = el.id !== "card";
+  $("rotBox").hidden = !!el.noRotate;
+  $("toFront").hidden = el.id === "card";
+  $("rot").value = Math.round(it.r || 0); $("rotVal").textContent = Math.round(it.r || 0) + "°";
+}
+
+$("scale").addEventListener("input", () => {
+  if (!state.sel) return;
+  const el = ELEMENTS.find(e => e.id === state.sel), it = state.items[el.id], im = imgs[el.id];
+  const ns = Math.min(maxScaleOf(el), Math.max(minScaleOf(el), $("scale").value / 100));
+  $("scale").value = Math.round(ns * 100);
+  const cx = it.x + im.width * it.s / 2, cy = it.y + im.height * it.s / 2;
+  it.s = ns; it.x = cx - im.width * ns / 2; it.y = cy - im.height * ns / 2;
+  clampInside(el);
+  $("selPct").textContent = $("scale").value + "%";
+  render();
+});
+$("rot").addEventListener("input", () => {
+  if (!state.sel) return;
+  const el = ELEMENTS.find(e => e.id === state.sel);
+  if (el.noRotate) return;
+  state.items[el.id].r = +$("rot").value;
+  $("rotVal").textContent = $("rot").value + "°";
+  render();
+});
+$("toFront").addEventListener("click", () => { if (state.sel) select(state.sel); });
+$("resetOne").addEventListener("click", () => {
+  if (!state.sel) return;
+  const el = ELEMENTS.find(e => e.id === state.sel);
+  const keep = state.items[el.id]; resetItem(el); state.items[el.id].photoUrl = keep.photoUrl;
+  syncSel(); render();
+});
+$("resetAll").addEventListener("click", () => {
+  const urls = Object.fromEntries(ELEMENTS.map(e => [e.id, state.items[e.id].photoUrl]));
+  resetAll(); ELEMENTS.forEach(e => state.items[e.id].photoUrl = urls[e.id]);
+  state.sel = null; syncSel(); buildList(); render(); say("Layout de volta ao padrão. Suas fotos foram mantidas.");
+});
+/* Troca de setor/versão: elementos que ainda estão na posição padrão do setor anterior vão para a do novo. */
+const defPos = (el, sector) => (SECTORS[sector].defaults[el.id] || el.pos);
+async function applyBase(prevSector) {
+  if (prevSector && prevSector !== state.sector) {
+    ELEMENTS.forEach(el => {
+      const it = state.items[el.id], a = defPos(el, prevSector), b = defPos(el, state.sector);
+      if (!it || (a[0] === b[0] && a[1] === b[1])) return;
+      if (Math.abs(it.x - a[0]) < 1 && Math.abs(it.y - a[1]) < 1) { it.x = b[0]; it.y = b[1]; }
+    });
+  }
+  if (!imgs[baseKey()]) {
+    say("Carregando…");
+    const want = baseKey();
+    try { await ensureBase(state.sector, state.variant); } catch { say("Não consegui carregar esse fundo. Recarregue a página."); return; }
+    if (want !== baseKey()) return;
+    say("");
+  }
+  render();
+}
+$("sector").addEventListener("change", e => {
+  if (!e.target.value) return;
+  const prev = state.sector;
+  state.sector = e.target.value;
+  applyBase(prev);
+});
+document.querySelectorAll('input[name="variant"]').forEach(r => r.addEventListener("change", () => {
+  if (!r.checked) return;
+  state.variant = r.value;
+  applyBase(null);
+}));
+$("name").addEventListener("input", e => { state.name = e.target.value; render(); });
+
+/* ---------- download ---------- */
+let downloadsApi;
+const dlReady = (window.claude?.use ? window.claude.use("downloads") : Promise.resolve(null)).then(d => (downloadsApi = d)).catch(() => (downloadsApi = null));
+
+function fileName() {
+  const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+  return ["wallpaper", state.sector, state.variant, slug(state.name) || null].filter(Boolean).join("-") + ".png";
+}
+function showFallback(blob) {
+  const img = $("fallbackImg");
+  if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+  img.src = URL.createObjectURL(blob);
+  $("fallback").hidden = false;
+}
+const inClaude = !!window.claude;
+function makeBlob() {
+  return new Promise(res => { try { art.toBlob(res, "image/png"); } catch (e) { console.error(e); res(null); } });
+}
+$("download").addEventListener("click", async () => {
+  say("Gerando a imagem…");
+  const blob = await makeBlob();
+  {
+    if (!blob) {
+      say(location.protocol === "file:"
+        ? "O navegador bloqueia o download quando a página é aberta direto do arquivo. Abra pelo endereço do site (GitHub Pages ou servidor)."
+        : "Não consegui gerar a imagem. Recarregue a página e tente de novo.");
+      return;
+    }
+    const api = downloadsApi === undefined ? await dlReady : downloadsApi;
+    if (!api && inClaude) {
+      say("O download direto não está liberado aqui. Use a imagem abaixo: clique com o botão direito e escolha \"Salvar imagem como…\".");
+      showFallback(blob); return;
+    }
+    if (!api) {
+      // Fora do Claude (servidor próprio): download direto pelo navegador.
+      try {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = fileName();
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        say("Wallpaper baixado. Agora é só definir como fundo de tela.");
+      } catch { say(""); showFallback(blob); }
+      return;
+    }
+    try {
+      await api.save({ filename: fileName(), data: blob });
+      say("Wallpaper salvo. Agora é só definir como fundo de tela.");
+    } catch (err) {
+      if (err?.code === "declined") say("Download cancelado.");
+      else if (err?.code === "rate_limited") say("Já tem um download aguardando confirmação.");
+      else { console.error(err); say("Não foi possível baixar (" + (err?.code || "erro") + "). Use a imagem abaixo: botão direito e \"Salvar imagem como…\"."); showFallback(blob); }
+    }
+  }
+});
+
+/* ---------- início ---------- */
+(async () => {
+  buildSectors();
+  resetAll(); buildList();
+  try {
+    const jobs = ELEMENTS.map(el => loadImg(el.src).then(i => (imgs[el.id] = i)));
+    jobs.push(ensureBase(state.sector, state.variant));
+    jobs.push(loadImg("assets/dashes.png").then(i => (dashesImg = i)));
+    jobs.push(document.fonts.load("italic 900 32px Raleway").catch(() => {}));
+    await Promise.all(jobs);
+  } catch (e) { say("Algumas imagens não carregaram. Recarregue a página."); }
+  render();
+  /* pré-carrega os outros fundos em segundo plano */
+  Object.keys(SECTORS).forEach(k => ["claro", "escuro"].forEach(v => ensureBase(k, v).catch(() => {})));
+})();
+})();
+</script>
+</main>
+<footer class="rodape">
+  <div class="wrap">
+    <img src="../assets/img/dponet-logo-branco.png" alt="DPOnet" width="117" height="36">
+    <p>Democratizando a LGPD</p>
+  </div>
+</footer>
+</body>
+</html>
